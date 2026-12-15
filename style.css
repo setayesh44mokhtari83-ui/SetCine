@@ -1,0 +1,554 @@
+@font-face {
+    font-family: "Vazir";
+    src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0A0E17;
+    color: #E0F2FE;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+/* Persian Font */
+
+@font-face {
+    font-family: "Vazir";
+    src: url("fonts/Vazir.ttf") format("truetype");
+}
+
+body[dir="rtl"] {
+    font-family: "Vazir", Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    background-color: #080B12;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38BDF8;
+}
+
+nav a {
+    color: #E0F2FE;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #38BDF8;
+}
+
+button {
+    background-color: #1E3A8A;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #38BDF8;
+    color: #080B12;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 480px;
+    background:
+        linear-gradient(
+            90deg,
+            #0A0E17 5%,
+            rgba(10, 14, 23, 0.8) 45%,
+            rgba(10, 14, 23, 0.1) 100%
+        ),
+        url("images/backgrounds/interstellar.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content p:first-child {
+    color: #38BDF8;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.slider-buttons {
+    position: absolute;
+    right: 7%;
+    bottom: 35px;
+}
+
+.slider-buttons button {
+    margin-left: 8px;
+}
+
+/* Favorites */
+
+.favorites {
+    padding: 45px 6%;
+}
+
+.favorites h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    border-left: 4px solid #38BDF8;
+    padding-left: 12px;
+}
+
+.movie-list {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.movie-card {
+    width: 200px;
+    background-color: #17243D;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card h3 {
+    padding: 15px 8px;
+    font-size: 15px;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
+}
+
+/* Footer */
+
+footer {
+    background-color: #080B12;
+    text-align: center;
+    padding: 25px;
+    color: #8CA3B8;
+}
+
+/* Movie Details Window */
+
+.movie-details {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.details-box {
+    position: relative;
+    width: 800px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #111827;
+    border-radius: 12px;
+    border: 1px solid #1E3A8A;
+}
+
+.details-banner {
+    width: 100%;
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.details-content {
+    padding: 25px 35px;
+}
+
+.details-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #E0F2FE;
+}
+
+.details-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.details-info span {
+    background: #1E3A8A;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.details-content p {
+    margin-bottom: 18px;
+    line-height: 1.8;
+    color: #D1D5DB;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    background: #1E3A8A;
+}
+
+/* Persian Layout */
+
+body[dir="rtl"] .hero {
+    background-position: center;
+}
+
+body[dir="rtl"] .hero-content {
+    text-align: right;
+}
+
+body[dir="rtl"] .favorites h2 {
+    border-left: none;
+    padding-left: 0;
+    border-right: 4px solid #38BDF8;
+    padding-right: 12px;
+}
+
+body[dir="rtl"] .movie-list {
+    direction: rtl;
+}
+
+body[dir="rtl"] .details-content {
+    text-align: right;
+}
+
+body[dir="rtl"] .details-info {
+    direction: rtl;
+}
+
+body[dir="rtl"] .details-content p {
+    direction: rtl;
+}
+
+body[dir="rtl"] .slider-buttons {
+    right: auto;
+    left: 7%;
+}
+
+body[dir="rtl"] .slider-buttons button {
+    margin-left: 0;
+    margin-right: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .movie-card {
+        width: 160px;
+    }
+
+}
+/* Move Hero Text to the Dark Side */
+
+.hero {
+    direction: ltr;
+}
+
+.hero-content {
+    margin-right: auto;
+    margin-left: 0;
+    direction: rtl;
+    text-align: right;
+    width: 550px;
+    max-width: 100%;
+}
+/* Behind the Screen */
+
+.about-section {
+    position: relative;
+    padding: 110px 10%;
+    margin: 40px 6%;
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #080B12
+    );
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.about-number {
+    position: absolute;
+    right: 5%;
+    top: 10px;
+    font-size: 220px;
+    font-weight: bold;
+    color: rgba(56, 189, 248, 0.04);
+    pointer-events: none;
+}
+
+.about-content {
+    position: relative;
+    max-width: 750px;
+    z-index: 1;
+}
+
+.about-label {
+    color: #38BDF8;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    color: #E0F2FE;
+}
+
+.about-content h3 {
+    color: #38BDF8;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #AAB8CA;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.about-signature {
+    display: inline-block;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #38BDF8;
+    color: #38BDF8;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Persian Layout */
+
+body[dir="rtl"] .about-section {
+    direction: rtl;
+    text-align: right;
+}
+
+body[dir="rtl"] .about-number {
+    right: auto;
+    left: 5%;
+}
+
+body[dir="rtl"] .about-label {
+    letter-spacing: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .about-section {
+    background: linear-gradient(120deg, #192145 0%, #1C1830 55%, #201019 100%) !important;
+}
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .about-content h3 {
+        font-size: 21px;
+    }
+
+    .about-number {
+        font-size: 130px;
+    }
+
+}
+.about-section {
+    background: linear-gradient(
+        135deg,
+        #192145 0%,
+        #1C1830 55%,
+        #1E1221 100%
+    ) !important;
+}
+/* Movie Ranking Numbers */
+
+.favorites .movie-list {
+    counter-reset: movie-number;
+    overflow: visible !important;
+}
+
+.favorites .movie-card {
+    position: relative;
+    overflow: visible !important;
+    counter-increment: movie-number;
+}
+
+.favorites .movie-card::before {
+    content: counter(movie-number);
+    position: absolute;
+    left: -28px;
+    bottom: 65px;
+    font-size: 110px;
+    font-weight: 900;
+    color: #080808;
+    -webkit-text-stroke: 2px white;
+    line-height: 1;
+    z-index: 5;
+    pointer-events: none;
+}
+/* Sticky Header */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+/* Navigation Style */
+
+header nav a {
+    color: #D6B98C;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #F5DEB3;
+    transform: translateY(-2px);
+}
+/* Center Movie Cards */
+
+.movie-list {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+/* SetCine Galaxy Logo */
+
+.logo {
+    position: relative;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(
+        120deg,
+        #E0F2FE,
+        #8B9CF5,
+        #D6B98C
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px rgba(139, 156, 245, 0.25);
+    transition: 0.3s;
+}
+
+.logo:hover {
+    filter: drop-shadow(0 0 8px rgba(139, 156, 245, 0.7));
+}

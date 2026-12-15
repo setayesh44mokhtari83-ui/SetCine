@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SetCine | Discover Your Next Favorite</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">SetCine</div>
+
+        <nav>
+    <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+    <a href="#favorites" data-en="Favorites" data-fa="منتخب‌های ستایش">Favorites</a>
+    <a href="#trending" data-en="Trending" data-fa="ترندها">Trending</a>
+    <a href="#about" data-en="About" data-fa="درباره ما">About</a>
+</nav>
+
+        <div class="header-buttons">
+            
+            <button id="language-btn" onclick="toggleLanguage()">FA</button>
+        </div>
+
+    </header>
+
+
+    <!-- Main Banner -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p id="movie-label"
+               data-en="CURATED BY SETAYESH ♡"
+               data-fa="گلچین‌شده با سلیقه ستایش ♡">
+               CURATED BY SETAYESH ♡
+            </p>
+
+            <h1 id="movie-title">INTERSTELLAR</h1>
+
+            <p id="movie-description">
+                A journey beyond the stars, where love and time meet.
+            </p>
+
+        </div>
+
+        <div class="slider-buttons">
+            <button onclick="previousMovie()">❮</button>
+            <button onclick="nextMovie()">❯</button>
+        </div>
+
+    </section>
+
+
+    <!-- Setayesh's Favorites -->
+    <section class="favorites" id="favorites">
+
+        <h2 data-en="Setayesh's Favorites" data-fa="منتخب‌های ستایش">
+            Setayesh's Favorites
+        </h2>
+
+        <div class="movie-list">
+
+            <div class="movie-card" onclick="showDetails(0)">
+                <img src="images/movies/interstellar.jpg" alt="Interstellar">
+                <h3>Interstellar</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(1)">
+                <img src="images/movies/fight-club.jpg" alt="Fight Club">
+                <h3>Fight Club</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(2)">
+                <img src="images/movies/pursuit.jpg" alt="The Pursuit of Happyness">
+                <h3>The Pursuit of Happyness</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(3)">
+                <img src="images/movies/se7en.jpg" alt="Se7en">
+                <h3>Se7en</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(4)">
+                <img src="images/movies/odyssey.jpg" alt="The Odyssey">
+                <h3>The Odyssey</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Trending Now -->
+    <section class="favorites trending" id="trending">
+
+        <h2 data-en="Trending Now" data-fa="فیلم‌های پرطرفدار">
+            Trending Now
+        </h2>
+
+        <div class="movie-list">
+
+            <div class="movie-card" onclick="showDetails(5)">
+                <img src="images/movies/obsession.jpg" alt="Obsession">
+                <h3>Obsession</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(6)">
+                <img src="images/movies/project-hail-mary.jpg" alt="Project Hail Mary">
+                <h3>Project Hail Mary</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(7)">
+                <img src="images/movies/dune-part-three.jpg" alt="Dune Part Three">
+                <h3>Dune- Part Three</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(8)">
+                <img src="images/movies/michael.jpg" alt="Michael">
+                <h3>Michael</h3>
+            </div>
+
+            <div class="movie-card" onclick="showDetails(9)">
+                <img src="images/movies/spiderman.jpg" alt="Spider-Man Brand New Day">
+                <h3>Spider-Man: Brand New Day</h3>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- Behind the Screen -->
+
+<section class="about-section" id="about">
+
+
+    <div class="about-content">
+
+        <p class="about-label"
+           data-en="A LITTLE ABOUT ME"
+           data-fa="کمی درباره من">
+            A LITTLE ABOUT ME
+        </p>
+
+        <h2 data-en="BEHIND THE SCREEN"
+            data-fa="پشت پرده">
+            BEHIND THE SCREEN
+        </h2>
+
+        <h3 data-en="Hi, I'm Setayesh."
+            data-fa="سلام، من ستایش هستم.">
+            Hi, I'm Setayesh.
+        </h3>
+
+        <p
+            data-en="Every movie tells a story. Some make us think, some make us feel, and some stay with us long after the credits roll."
+            data-fa="هر فیلم داستانی برای روایت دارد. بعضی ما را به فکر فرو می‌برند، بعضی احساساتمان را درگیر می‌کنند و بعضی حتی بعد از پایان تیتراژ هم در ذهنمان باقی می‌مانند.">
+            Every movie tells a story. Some make us think, some make us feel, and some stay with us long after the credits roll.
+        </p>
+
+        <p
+            data-en="I'm someone who loves discovering stories through cinema. From mind-bending science fiction to unforgettable dramas, I believe every great movie has something worth exploring."
+            data-fa="من عاشق کشف داستان‌ها از دنیای سینما هستم؛ از فیلم‌های علمی‌تخیلی پیچیده گرفته تا درام‌های فراموش‌نشدنی. باور دارم هر فیلم خوب، چیزی برای کشف کردن دارد.">
+            I'm someone who loves discovering stories through cinema. From mind-bending science fiction to unforgettable dramas, I believe every great movie has something worth exploring.
+        </p>
+
+        <p
+            data-en="That's why I created SetCine — a place to share my cinematic interests, discover remarkable films, and help others find stories worth watching."
+            data-fa="به همین دلیل SetCine را ساختم؛ جایی برای به‌اشتراک‌گذاشتن علاقه‌ام به سینما، کشف فیلم‌های خاص و کمک به دیگران برای پیدا کردن داستان‌هایی که ارزش دیدن دارند.">
+            That's why I created SetCine — a place to share my cinematic interests, discover remarkable films, and help others find stories worth watching.
+        </p>
+
+        <div class="about-signature"
+             data-en="Not just movies. Experiences."
+             data-fa="فقط فیلم نیست؛ تجربه است.">
+            Not just movies. Experiences.
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Movie Details Popup -->
+    <div id="movie-details" class="movie-details">
+
+        <div class="details-box">
+
+            <button class="close-btn" onclick="closeDetails()">×</button>
+
+            <div class="details-banner" id="details-banner"></div>
+
+            <div class="details-content">
+
+                <h1 id="detail-title"></h1>
+
+                <div class="details-info">
+                    <span id="detail-year"></span>
+                    <span id="detail-rating"></span>
+                    <span id="detail-genre"></span>
+                </div>
+
+                <p id="detail-description"></p>
+
+                <p id="detail-director"></p>
+
+                <p id="detail-cast"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p data-en="© 2026 SetCine | Curated by Setayesh ♡"
+           data-fa="© 2026 SetCine | گلچین‌شده با سلیقه ستایش ♡">
+           © 2026 SetCine | Curated by Setayesh ♡
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
