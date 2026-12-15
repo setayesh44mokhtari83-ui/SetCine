@@ -1,15 +1,23 @@
+
+/* Persian Font */
+
 @font-face {
     font-family: "Vazir";
     src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
 }
+
 /* General */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -19,18 +27,16 @@ body {
     transition: 0.3s;
 }
 
-/* Persian Font */
-
-@font-face {
-    font-family: "Vazir";
-    src: url("fonts/Vazir.ttf") format("truetype");
-}
-
 body[dir="rtl"] {
     font-family: "Vazir", Tahoma, sans-serif;
     direction: rtl;
     text-align: right;
 }
+
+section {
+    scroll-margin-top: 90px;
+}
+
 /* Header */
 
 header {
@@ -39,24 +45,56 @@ header {
     align-items: center;
     padding: 25px 6%;
     background-color: #080B12;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
 }
+
+/* Logo */
 
 .logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #38BDF8;
+    position: relative;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        120deg,
+        #E0F2FE,
+        #8B9CF5,
+        #D6B98C
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 18px rgba(139, 156, 245, 0.25);
+    transition: 0.3s;
 }
 
-nav a {
-    color: #E0F2FE;
+.logo:hover {
+    filter: drop-shadow(0 0 8px rgba(139, 156, 245, 0.7));
+}
+
+/* Navigation */
+
+header nav a {
+    color: #D6B98C;
     text-decoration: none;
     margin: 0 12px;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
 }
 
-nav a:hover {
-    color: #38BDF8;
+header nav a:hover {
+    color: #F5DEB3;
+    transform: translateY(-2px);
 }
+
+/* Buttons */
 
 button {
     background-color: #1E3A8A;
@@ -65,6 +103,7 @@ button {
     padding: 10px 16px;
     border-radius: 6px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
@@ -76,6 +115,7 @@ button:hover {
 
 .hero {
     min-height: 480px;
+
     background:
         linear-gradient(
             90deg,
@@ -91,29 +131,50 @@ button:hover {
 
     display: flex;
     align-items: center;
+    justify-content: flex-start;
+
     padding: 60px 8%;
     position: relative;
+    direction: ltr;
 }
 
+/* Hero Text */
+
 .hero-content {
-    max-width: 550px;
+    width: 420px;
+    max-width: 45%;
+    margin-left: 0;
+    margin-right: auto;
+    text-align: left;
 }
 
 .hero-content p:first-child {
-    color: #38BDF8;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+    color: #D6B98C;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 12px;
 }
 
 .hero h1 {
-    font-size: 55px;
-    margin-bottom: 20px;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 14px;
 }
 
 .hero-content p {
-    line-height: 1.8;
-    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
 }
+
+/* Persian Hero */
+
+body[dir="rtl"] .hero-content {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Slider Buttons */
 
 .slider-buttons {
     position: absolute;
@@ -125,6 +186,16 @@ button:hover {
     margin-left: 8px;
 }
 
+body[dir="rtl"] .slider-buttons {
+    right: auto;
+    left: 7%;
+}
+
+body[dir="rtl"] .slider-buttons button {
+    margin-left: 0;
+    margin-right: 8px;
+}
+
 /* Favorites */
 
 .favorites {
@@ -134,15 +205,32 @@ button:hover {
 .favorites h2 {
     font-size: 25px;
     margin-bottom: 25px;
-    border-left: 4px solid #38BDF8;
+    border-left: 4px solid #D6B98C;
     padding-left: 12px;
 }
 
+body[dir="rtl"] .favorites h2 {
+    border-left: none;
+    padding-left: 0;
+    border-right: 4px solid #D6B98C;
+    padding-right: 12px;
+}
+
+/* Movie List */
+
 .movie-list {
     display: flex;
-    gap: 22px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
     flex-wrap: wrap;
 }
+
+body[dir="rtl"] .movie-list {
+    direction: rtl;
+}
+
+/* Movie Cards */
 
 .movie-card {
     width: 200px;
@@ -170,13 +258,119 @@ button:hover {
     box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
 }
 
-/* Footer */
+/* Movie Ranking Numbers */
 
-footer {
-    background-color: #080B12;
-    text-align: center;
-    padding: 25px;
-    color: #8CA3B8;
+.favorites .movie-list {
+    counter-reset: movie-number;
+    overflow: visible !important;
+}
+
+.favorites .movie-card {
+    position: relative;
+    overflow: visible !important;
+    counter-increment: movie-number;
+}
+
+.favorites .movie-card::before {
+    content: counter(movie-number);
+    position: absolute;
+    left: -28px;
+    bottom: 65px;
+    font-size: 110px;
+    font-weight: 900;
+    color: #080808;
+    -webkit-text-stroke: 2px white;
+    line-height: 1;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Behind the Screen */
+
+.about-section {
+    position: relative;
+    padding: 110px 10%;
+    margin: 40px 6%;
+
+    background: linear-gradient(
+        135deg,
+        #192145 0%,
+        #1C1830 55%,
+        #1E1221 100%
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.about-number {
+    position: absolute;
+    right: 5%;
+    top: 10px;
+    font-size: 220px;
+    font-weight: bold;
+    color: rgba(56, 189, 248, 0.04);
+    pointer-events: none;
+}
+
+.about-content {
+    position: relative;
+    max-width: 750px;
+    z-index: 1;
+}
+
+.about-label {
+    color: #38BDF8;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    color: #E0F2FE;
+}
+
+.about-content h3 {
+    color: #38BDF8;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #AAB8CA;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.about-signature {
+    display: inline-block;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #38BDF8;
+    color: #38BDF8;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Persian About */
+
+body[dir="rtl"] .about-section {
+    direction: rtl;
+    text-align: right;
+}
+
+body[dir="rtl"] .about-number {
+    right: auto;
+    left: 5%;
+}
+
+body[dir="rtl"] .about-label {
+    letter-spacing: 0;
 }
 
 /* Movie Details Window */
@@ -244,6 +438,20 @@ footer {
     color: #D1D5DB;
 }
 
+body[dir="rtl"] .details-content {
+    text-align: right;
+}
+
+body[dir="rtl"] .details-info {
+    direction: rtl;
+}
+
+body[dir="rtl"] .details-content p {
+    direction: rtl;
+}
+
+/* Close Button */
+
 .close-btn {
     position: absolute;
     top: 12px;
@@ -268,50 +476,16 @@ footer {
     background: #1E3A8A;
 }
 
-/* Persian Layout */
+/* Footer */
 
-body[dir="rtl"] .hero {
-    background-position: center;
+footer {
+    background-color: #080B12;
+    text-align: center;
+    padding: 25px;
+    color: #8CA3B8;
 }
 
-body[dir="rtl"] .hero-content {
-    text-align: right;
-}
-
-body[dir="rtl"] .favorites h2 {
-    border-left: none;
-    padding-left: 0;
-    border-right: 4px solid #38BDF8;
-    padding-right: 12px;
-}
-
-body[dir="rtl"] .movie-list {
-    direction: rtl;
-}
-
-body[dir="rtl"] .details-content {
-    text-align: right;
-}
-
-body[dir="rtl"] .details-info {
-    direction: rtl;
-}
-
-body[dir="rtl"] .details-content p {
-    direction: rtl;
-}
-
-body[dir="rtl"] .slider-buttons {
-    right: auto;
-    left: 7%;
-}
-
-body[dir="rtl"] .slider-buttons button {
-    margin-left: 0;
-    margin-right: 8px;
-}
-
-/* Responsive */
+/* Responsive Design */
 
 @media (max-width: 768px) {
 
@@ -328,123 +502,52 @@ body[dir="rtl"] .slider-buttons button {
     nav a {
         display: inline-block;
         margin: 5px;
+        font-size: 14px;
+    }
+
+    /* Mobile Hero */
+
+    .hero {
+        min-height: 420px;
+        padding: 35px 7%;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 75%;
+        max-width: 75%;
+        margin-left: 0;
+        margin-right: auto;
+        text-align: left;
     }
 
     .hero h1 {
-        font-size: 35px;
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .hero-content p:first-child {
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    body[dir="rtl"] .hero-content {
+        text-align: right;
     }
 
     .movie-card {
         width: 160px;
     }
 
-}
-/* Move Hero Text to the Dark Side */
-
-.hero {
-    direction: ltr;
-}
-
-.hero-content {
-    margin-right: auto;
-    margin-left: 0;
-    direction: rtl;
-    text-align: right;
-    width: 550px;
-    max-width: 100%;
-}
-/* Behind the Screen */
-
-.about-section {
-    position: relative;
-    padding: 110px 10%;
-    margin: 40px 6%;
-    background: linear-gradient(
-        135deg,
-        #111827,
-        #080B12
-    );
-    border: 1px solid rgba(56, 189, 248, 0.15);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.about-number {
-    position: absolute;
-    right: 5%;
-    top: 10px;
-    font-size: 220px;
-    font-weight: bold;
-    color: rgba(56, 189, 248, 0.04);
-    pointer-events: none;
-}
-
-.about-content {
-    position: relative;
-    max-width: 750px;
-    z-index: 1;
-}
-
-.about-label {
-    color: #38BDF8;
-    letter-spacing: 4px;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-.about-content h2 {
-    font-size: 48px;
-    margin-bottom: 25px;
-    color: #E0F2FE;
-}
-
-.about-content h3 {
-    color: #38BDF8;
-    font-size: 25px;
-    margin-bottom: 20px;
-}
-
-.about-content p {
-    color: #AAB8CA;
-    font-size: 16px;
-    line-height: 2;
-    margin-bottom: 18px;
-}
-
-.about-signature {
-    display: inline-block;
-    margin-top: 15px;
-    padding-top: 15px;
-    border-top: 2px solid #38BDF8;
-    color: #38BDF8;
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-/* Persian Layout */
-
-body[dir="rtl"] .about-section {
-    direction: rtl;
-    text-align: right;
-}
-
-body[dir="rtl"] .about-number {
-    right: auto;
-    left: 5%;
-}
-
-body[dir="rtl"] .about-label {
-    letter-spacing: 0;
-}
-
-/* Responsive */
-
-@media (max-width: 768px) {
-
     .about-section {
-    background: linear-gradient(120deg, #192145 0%, #1C1830 55%, #201019 100%) !important;
-}
+        padding: 65px 8%;
+    }
+
     .about-content h2 {
         font-size: 32px;
     }
@@ -457,98 +560,16 @@ body[dir="rtl"] .about-label {
         font-size: 130px;
     }
 
-}
-.about-section {
-    background: linear-gradient(
-        135deg,
-        #192145 0%,
-        #1C1830 55%,
-        #1E1221 100%
-    ) !important;
-}
-/* Movie Ranking Numbers */
+    .details-content {
+        padding: 20px;
+    }
 
-.favorites .movie-list {
-    counter-reset: movie-number;
-    overflow: visible !important;
-}
+    .details-content h1 {
+        font-size: 28px;
+    }
 
-.favorites .movie-card {
-    position: relative;
-    overflow: visible !important;
-    counter-increment: movie-number;
-}
+    .details-banner {
+        height: 220px;
+    }
 
-.favorites .movie-card::before {
-    content: counter(movie-number);
-    position: absolute;
-    left: -28px;
-    bottom: 65px;
-    font-size: 110px;
-    font-weight: 900;
-    color: #080808;
-    -webkit-text-stroke: 2px white;
-    line-height: 1;
-    z-index: 5;
-    pointer-events: none;
-}
-/* Sticky Header */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    width: 100%;
-}
-/* Navigation Style */
-
-header nav a {
-    color: #D6B98C;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    transition: 0.3s;
-}
-
-header nav a:hover {
-    color: #F5DEB3;
-    transform: translateY(-2px);
-}
-/* Center Movie Cards */
-
-.movie-list {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-html {
-    scroll-behavior: smooth;
-}
-
-section {
-    scroll-margin-top: 90px;
-}
-/* SetCine Galaxy Logo */
-
-.logo {
-    position: relative;
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    background: linear-gradient(
-        120deg,
-        #E0F2FE,
-        #8B9CF5,
-        #D6B98C
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 18px rgba(139, 156, 245, 0.25);
-    transition: 0.3s;
-}
-
-.logo:hover {
-    filter: drop-shadow(0 0 8px rgba(139, 156, 245, 0.7));
 }
